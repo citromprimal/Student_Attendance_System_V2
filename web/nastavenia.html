@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nastavenia semestra · dochádzka</title>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="Hlavná navigácia">
+        <a class="brand" href="index.html">dochádzka</a>
+        <div class="eyebrow">Pracovný priestor</div>
+
+        <nav>
+            <a href="index.html">Rozvrh</a>
+            <a href="evidencia.html">Evidencia dochádzky</a>
+            <a href="prehlad.html">Prehľad dochádzky</a>
+            <a href="import.html">Import z AIS</a>
+            <a href="nastavenia.html" class="active"
+                aria-current="page">Nastavenia semestra</a>
+        </nav>
+
+        <div class="semester-card">
+            <strong>Zimný semester</strong>
+            <span>2026 / 2027</span>
+            <span>
+                9. týždeň výučby
+            </span>
+        </div>
+
+        <div class="account">
+            <small>Prístup iba pre učiteľov</small>
+            <strong>Ján Novák</strong>
+            <span>Administrátor</span>
+            <form data-go="prihlasenie.html">
+                <button type="submit">Odhlásiť sa</button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="workspace">
+        <header class="topbar">
+            <button class="btn btn-light btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Otvoriť navigáciu">☰</button>
+            <span class="year">Akademický rok 2026 / 2027</span>
+            <span class="current">Ukážkové údaje · Zimný semester 2026 / 2027</span>
+        </header>
+
+        <main class="screen">
+            <div class="page-heading">
+                <h1>Nastavenia semestra</h1>
+                <p>Nastavenie výučby, voľných dní a presunov pre celý semester.</p>
+            </div>
+
+            <div class="notice">
+                <strong>Administrátorský prístup</strong>
+                <div>Zmeny sa prejavia v rozvrhoch všetkých učiteľov.</div>
+            </div>
+
+            <div class="settings-grid">
+
+                <form class="panel panel-body" novalidate>
+                    <h2 class="panel-title">Obdobie semestra</h2>
+
+                    <div>
+                        <label class="form-label" for="name">Názov semestra</label>
+                        <input class="form-control" id="name" name="name"
+                            value="Zimný semester 2026 / 2027" placeholder="napr. Zimný semester 2026 / 2027" required>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="form-label" for="starts_on">Začiatok výučby</label>
+                            <input class="form-control" type="date" id="starts_on" name="starts_on"
+                                value="2026-09-14" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label" for="ends_on">Koniec výučby</label>
+                            <input class="form-control" type="date" id="ends_on" name="ends_on"
+                                value="2026-12-11" required>
+                        </div>
+                    </div>
+
+                    <div class="weeks-box">
+                        <strong>13 týždňov</strong>
+                        <span>Vypočítané automaticky zo začiatku a konca výučby</span>
+                    </div>
+
+                    <div><button class="btn btn-primary btn-wide" type="submit">Uložiť nastavenia</button></div>
+                </form>
+
+                <form class="panel panel-body" novalidate>
+                    <h2 class="panel-title">Google Kalendár školy</h2>
+                    <div class="fw-medium">
+                        Zatiaľ nepripojené
+                    </div>
+                    <div class="text-muted">Celodenné udalosti z kalendára sa uložia ako dni voľna pre všetkých učiteľov.</div>
+
+                    <div>
+                        <label class="form-label" for="calendar_url">Verejná adresa kalendára vo formáte iCal</label>
+                        <input class="form-control" type="url" id="calendar_url" name="calendar_url"
+                            value="" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics">
+                    </div>
+
+                    <small class="text-muted">
+                        Posledná synchronizácia:
+                        ešte neprebehla
+                    </small>
+
+                    <div><button class="btn btn-light btn-wide" type="submit">Synchronizovať teraz</button></div>
+                </form>
+
+                <div class="panel panel-body">
+                    <h2 class="panel-title">Dni voľna</h2>
+                    <div class="text-muted">V týchto dňoch sa výučba neuskutoční.</div>
+
+                    <div class="entry">
+                        <div>
+                            <strong>17. 11. 2026 · Utorok</strong>
+                            <span>Deň boja za slobodu a demokraciu</span>
+                            <small>Zadané ručne</small>
+                        </div>
+                        <form
+                            data-confirm="Deň voľna 17. 11. 2026 sa odstráni a výučba sa v ten deň bude konať.">
+                            <button class="btn-remove" type="submit" aria-label="Odstrániť deň voľna 17. 11. 2026">×</button>
+                        </form>
+                    </div>
+
+                    <form class="inline-form" novalidate>
+                        <div>
+                            <label class="form-label" for="holiday_date">Dátum</label>
+                            <input class="form-control" type="date" id="holiday_date" name="date"
+                                min="2026-09-14" max="2026-12-11"
+                                value="" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="holiday_name">Názov</label>
+                            <input class="form-control" id="holiday_name" name="name"
+                                value="" placeholder="napr. Rektorské voľno" required>
+                        </div>
+                        <button class="btn btn-light" type="submit">+ Pridať deň voľna</button>
+                    </form>
+                </div>
+
+                <div class="panel panel-body">
+                    <h2 class="panel-title">Presuny výučby</h2>
+                    <div class="text-muted">Použiť rozvrh iného dňa pre zvolený dátum.</div>
+
+                    <div class="entry">
+                        <div>
+                            <strong>Štvrtok 19. 11. 2026</strong>
+                            <span>Výučba podľa dňa utorok 17. 11. 2026</span>
+                            <small>Výučba z 17. 11. je presunutá na 19. 11.</small>
+                        </div>
+                        <form
+                            data-confirm="Presun výučby na 19. 11. 2026 sa odstráni.">
+                            <button class="btn-remove" type="submit" aria-label="Odstrániť presun 19. 11. 2026">×</button>
+                        </form>
+                    </div>
+
+                    <form class="inline-form" novalidate>
+                        <div>
+                            <label class="form-label" for="sub_date">Deň výučby</label>
+                            <input class="form-control" type="date" id="sub_date" name="date"
+                                min="2026-09-14" max="2026-12-11"
+                                value="" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="sub_source">Rozvrh podľa dňa</label>
+                            <input class="form-control" type="date" id="sub_source" name="source_date"
+                                min="2026-09-14" max="2026-12-11"
+                                value="" required>
+                        </div>
+                        <button class="btn btn-light" type="submit">+ Pridať presun</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-body">
+                <h2 class="modal-title" id="confirmTitle">Naozaj odstrániť?</h2>
+                <div data-confirm-text></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light btn-wide" data-bs-dismiss="modal">Zrušiť</button>
+                <button type="button" class="btn btn-primary btn-wide" data-confirm-ok>Odstrániť</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -94,10 +94,10 @@ function lessonDialog() {
     form.addEventListener('change', toggleOnce);
     toggleOnce();
 
-    // Import študentov ešte nie je hotový – zatiaľ len oznam.
+    // Po uložení pokračovať na import študentov z AIS.
     form.addEventListener('submit', () => {
         if (form.querySelector('[name=import_students]').checked) {
-            toast('Import študentov zatiaľ nie je v prototype – údaje sa neukladajú.');
+            window.location.href = 'import.html';
         }
     });
 }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Import z AIS · dochádzka</title>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="Hlavná navigácia">
+        <a class="brand" href="index.html">dochádzka</a>
+        <div class="eyebrow">Pracovný priestor</div>
+
+        <nav>
+            <a href="index.html">Rozvrh</a>
+            <a href="evidencia.html">Evidencia dochádzky</a>
+            <a href="prehlad.html">Prehľad dochádzky</a>
+            <a href="import.html" class="active"
+                aria-current="page">Import z AIS</a>
+            <a href="nastavenia.html">Nastavenia semestra</a>
+        </nav>
+
+        <div class="semester-card">
+            <strong>Zimný semester</strong>
+            <span>2026 / 2027</span>
+            <span>
+                9. týždeň výučby
+            </span>
+        </div>
+
+        <div class="account">
+            <small>Prístup iba pre učiteľov</small>
+            <strong>Ján Novák</strong>
+            <span>Administrátor</span>
+            <form data-go="prihlasenie.html">
+                <button type="submit">Odhlásiť sa</button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="workspace">
+        <header class="topbar">
+            <button class="btn btn-light btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Otvoriť navigáciu">☰</button>
+            <span class="year">Akademický rok 2026 / 2027</span>
+            <span class="current">Ukážkové údaje · Zimný semester 2026 / 2027</span>
+        </header>
+
+        <main class="screen">
+            <div class="page-heading">
+                <h1>Import z AIS</h1>
+                <p>Nahrajte export študentov z AIS ku konkrétnemu cvičeniu.</p>
+            </div>
+
+            <div class="steps">
+                <span class="active">1&nbsp; Výber cvičenia</span>
+                <span class="active">2&nbsp; Nahratie CSV</span>
+                <span>3&nbsp; Kontrola a import</span>
+            </div>
+
+            <div class="import-grid">
+                <div class="panel panel-body d-flex flex-column gap-3">
+                    <h2 class="panel-title">Priradenie študentov</h2>
+
+                    <form class="d-flex flex-column gap-3" novalidate data-go="import-nahlad.html">
+                        <div>
+                            <label class="form-label" for="slot">Termín a paralelné skupiny</label>
+                            <select class="form-select" id="slot" name="slot">
+                                <option value="1|lecture|1|08:00:00|09:30:00" selected>Programovanie · Prednáška · Pondelok 08:00 – 09:30</option>
+                                <option value="3|exercise|2|10:00:00|11:30:00">Databázové systémy · Cvičenie · Utorok 10:00 – 11:30 · Skupina A + B</option>
+                                <option value="1|exercise|4|13:00:00|14:30:00">Programovanie · Cvičenie · Štvrtok 13:00 – 14:30</option>
+                                <option value="3|exercise|4|15:00:00|16:30:00">Databázové systémy · Cvičenie · Štvrtok 15:00 – 16:30 · Skupina C</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="file">Export študentov z AIS (CSV)</label>
+                            <input class="form-control" type="file" id="file" name="file" accept=".csv,text/csv" required>
+                        </div>
+
+                        <div>
+                            <button class="btn btn-primary btn-wide" type="submit">Nahrať a skontrolovať</button>
+                        </div>
+                    </form>
+                </div>
+
+                <aside class="panel rules">
+                    <h2 class="panel-title">Ako pripraviť export</h2>
+                    <p>Exportujte študentov z AIS pre konkrétne cvičenie.</p>
+                    <p>Ak máte v rovnakom čase dve skupiny, sú v jednom CSV za sebou a oddeľuje ich prázdny riadok.</p>
+                    <p>Každý učiteľ importuje iba študentov vlastných cvičení.</p>
+                    <p><strong class="fw-semibold">Predvolená dochádzka</strong><br>
+                        Noví študenti majú stav neprítomný. Zmení sa po príchode alebo ručne.</p>
+                </aside>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
